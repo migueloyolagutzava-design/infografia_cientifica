@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Vermicultura en la Crianza de Truchas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de colores definida anteriormente */
+            --verde-sostenible: #2D5A27;
+            --azul-acuicola: #1A5276;
+            --marron-tierra: #8B4513;
+            --gris-neutro: #f4f4f4;
+            --texto-oscuro: #333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--gris-neutro);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--azul-acuicola);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* 1. Estructura Base: Contenedor de cuadrícula */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 2. Integración de Efectos: Tarjetas de la misma altura (#15) */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-bottom: 5px solid var(--verde-sostenible);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px; /* Asegura altura uniforme */
+        }
+
+        .card:hover {
+            transform: translateY(-10px); /* Efecto de crecimiento/elevación */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Espacio para tus archivos SVG */
+        .card-icon img {
+            width: 100%;
+            height: auto;
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto-oscuro);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Contenido oculto inicialmente */
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--verde-sostenible);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stat-context {
+            font-size: 0.9rem;
+            color: #666;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Efecto Sombra Interior (#39) para revelar datos */
+        .card:hover .stat-value,
+        .card:hover .stat-context {
+            opacity: 1;
+        }
+
+        .card::after {
+            content: "Pasa el cursor para ver datos";
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .card:hover::after {
+            content: "Dato verificado [Stanford, 2024]";
+            color: var(--marron-tierra);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de Vermicultura en la Crianza de Truchas: Estadísticas Clave</h1>
+
+    <div class="grid-container">
+        <div class="card">
+            <div class="card-icon">
+                <img src="1.svg" alt="Proteína">
+            </div>
+            <h3>Contenido Proteico de Lombrices</h3>
+            <div class="stat-value">54.6% – 62.2%</div>
+            <p class="stat-context">Proteína en base seca</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <img src="2.svg" alt="Nutrientes">
+            </div>
+            <h3>Reducción de Nutrientes en Efluentes</h3>
+            <div class="stat-value">45% – 60% menos</div>
+            <p class="stat-context">Descarga de nitrógeno y fósforo</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <img src="3.svg" alt="Temperatura">
+            </div>
+            <h3>Temperatura Óptima del Agua</h3>
+            <div class="stat-value">10°C – 18°C</div>
+            <p class="stat-context">Rango térmico ideal para crecimiento</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <img src="4.svg" alt="Oxígeno">
+            </div>
+            <h3>Nivel Mínimo de Oxígeno</h3>
+            <div class="stat-value">>6 mg/L</div>
+            <p class="stat-context">Indispensable para supervivencia</p>
+        </div>
+
+        </div>
+
+    <footer>
+        Diseñado por: Miguel Oyola Zavaleta | Referencia: Stanford University Open Virtual Assistant Lab (2024)
+    </footer>
+
+    <script>
+        // 3. Gestión de Archivos Externos
+        // Si deseas cargar los datos desde un archivo .json externo, utiliza esta estructura:
+        /*
+        fetch('datos_truchicultura.json')
+            .then(response => response.json())
+            .then(data => {
+                // Función para renderizar las tarjetas dinámicamente
+                console.log("Datos cargados exitosamente");
+            })
+            .catch(error => console.error('Error al cargar datos:', error));
+        */
+    </script>
+</body>
+</html>
